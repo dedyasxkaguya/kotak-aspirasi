@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\TeacherController;
 use App\Models\Chat;
@@ -28,3 +29,8 @@ Route::get('/api/chat/{id}', [ChatController::class,'showDetail']);
 Route::get('/api/teacher/{id}', [TeacherController::class,'showDetail']);
 Route::get('/api/delete/{id}', [ChatController::class,'deleteData']);
 Route::get('/api/chats/{id}', [ChatController::class,'showAll']);
+
+//Admin
+
+
+Route::get('/api/admins',[AdminController::class,'index'] );

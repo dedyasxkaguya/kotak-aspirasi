@@ -40,6 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'admin' => [ // <-- Guard baru untuk admin
+            'driver' => 'session',
+            'provider' => 'admins', // Menunjuk ke provider kustom yang dibuat di atas
+        ],
     ],
 
     /*
