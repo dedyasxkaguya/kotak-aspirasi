@@ -14,32 +14,32 @@ const Home = () => {
                 console.table(fetched.data)
             })
     }, [])
-    const handleDelete = (id) => {
-        Swal.fire({
-            icon: 'warning',
-            title: 'Are you sure ?',
-            text: 'This action cant be undo',
-            showCancelButton: true,
-            cancelButtonText: 'Cancel'
-        }).then((res) => {
-            if (res.isConfirmed) {
-                fetch(`http://kotak-aspirasi.test:8080/api/delete/${id}`)
-                    .then(res => res.json())
-                    .then(data => {
-                        const fetched = data.data
-                        console.log(fetched)
-                        Swal.fire({
-                            icon: 'success',
-                            title: "Success",
-                            text: `Berhasil menghapus pesan untuk ` + fetched.guru
-                        })
-                        setTimeout(() => {
-                            navigation.reload()
-                        }, 2000);
-                    })
-            }
-        })
-    }
+    // const handleDelete = (id) => {
+    //     Swal.fire({
+    //         icon: 'warning',
+    //         title: 'Are you sure ?',
+    //         text: 'This action cant be undo',
+    //         showCancelButton: true,
+    //         cancelButtonText: 'Cancel'
+    //     }).then((res) => {
+    //         if (res.isConfirmed) {
+    //             fetch(`http://kotak-aspirasi.test:8080/api/delete/${id}`)
+    //                 .then(res => res.json())
+    //                 .then(data => {
+    //                     const fetched = data.data
+    //                     console.log(fetched)
+    //                     Swal.fire({
+    //                         icon: 'success',
+    //                         title: "Success",
+    //                         text: `Berhasil menghapus pesan untuk ` + fetched.guru
+    //                     })
+    //                     setTimeout(() => {
+    //                         navigation.reload()
+    //                     }, 2000);
+    //                 })
+    //         }
+    //     })
+    // }
     const handleDetails = (id) => {
         let fetched
         fetch(`http://kotak-aspirasi.test:8080/api/chat/${id}`)
@@ -83,7 +83,7 @@ const Home = () => {
                                         <td>{c.text}</td>
                                         <td className='d-flex justify-content-center gap-2 p-2'>
                                             <a onClick={() => handleDetails(c.id)} className='btn btn-primary'>Detail</a>
-                                            <button onClick={() => handleDelete(c.id)} className='btn btn-outline-danger'>Delete</button>
+                                            {/* <button onClick={() => handleDelete(c.id)} className='btn btn-outline-danger'>Delete</button> */}
                                         </td>
                                     </tr>
                                 )

@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('chats', function (Blueprint $table) {
             $table->id();
             $table->string("guru");
+            $table->integer("guru_id");
             $table->string("mapel");
             $table->string("text");
+            $table->string('user_agent');
             $table->timestamps();
         });
     }

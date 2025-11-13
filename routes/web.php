@@ -21,7 +21,10 @@ Route::get('/chat/update/{id}', function ($id) {
 Route::get('/chat/view', function () {
     return view("view");
 });
+Route::get('/teacher', function () {
+    return view('teacher',["post"=>Teacher::all()]);
+});
 Route::get('/api/chat/{id}', [ChatController::class,'showDetail']);
+Route::get('/api/teacher/{id}', [TeacherController::class,'showDetail']);
 Route::get('/api/delete/{id}', [ChatController::class,'deleteData']);
-Route::post('/api/chat/create', [ChatController::class,'storeData'])->name("chat.post");
-Route::post('/api/chat/update', [ChatController::class,'updateData'])->name("chat.update");
+Route::get('/api/chats/{id}', [ChatController::class,'showAll']);

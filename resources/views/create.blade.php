@@ -16,6 +16,7 @@
             </select>
         </label>
         <input type="text" name="mapel" id="subject" hidden>
+        <input type="text" name="guru_id" id="guru_id" hidden>
         <label for="">Masukkan teks
             <input type="text" name="text" id="">
         </label>
@@ -25,6 +26,7 @@
 <script>
     const guru = document.getElementById("guru")
     const subject = document.getElementById("subject")
+    const guru_id = document.getElementById("guru_id")
     let fetched
     fetch('/api/teachers')
     .then(res=>res.json())
@@ -41,6 +43,7 @@
         fetched.forEach((el)=> {
             if(el.name == e.target.value){
                 subject.value = el.subject
+                guru_id.value = el.id
             }
         });
     })
